@@ -1,529 +1,286 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>No Coast — Stay accountable to what matters</title>
-<meta name="description" content="It starts with a conversation. A short AI interview uncovers what you really want — then NoCoast sends 3 check-ins a day to keep you honest about it.">
-<meta property="og:title" content="No Coast — Stay accountable to what matters">
-<meta property="og:description" content="It starts with a conversation. A short AI interview uncovers what you really want — then NoCoast keeps you honest about it.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoCoast · Accountability coach for goals</title>
+<meta name="description" content="Say what you want and by when. Pick one move a week. Your coach checks in, keeps your why close, and won't let you drift. Free for 7 days.">
+<meta property="og:title" content="NoCoast · Say what you want. Then go get it.">
+<meta property="og:description" content="An accountability coach for one goal, one week at a time. Free for 7 days on iPhone.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://sevennotesapps.com/img/goal.jpg">
+<meta name="apple-itunes-app" content="app-id=6760461865">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #060609;
-    --bg2: #0A0A0F;
-    --card: #16161F;
-    --accent: #FF6B35;
-    --accent-soft: rgba(255, 107, 53, 0.1);
-    --accent-glow: rgba(255, 107, 53, 0.25);
-    --green: #34D399;
-    --amber: #FBBF24;
-    --white: #F9FAFB;
-    --dim: #D1D5DB;
-    --gray: #6B7280;
-    --gray-light: #9CA3AF;
-    --gray-dark: #374151;
-    --border: rgba(255,255,255,0.06);
-  }
+:root {
+  --ground: #150D09;
+  --surface: #22160F;
+  --hairline: #3A2A20;
+  --text: #F4E6D2;
+  --muted: #A8998A;
+  --sun: #F26A1F;
+  --sun-glow: #F7A55A;
+  --accent: #C84B11;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: 'Inter Tight', -apple-system, system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--sun-glow); }
+img { display: block; max-width: 100%; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.display {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+}
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sun-glow);
+}
+.his { font-family: Fraunces, Georgia, serif; font-style: italic; }
+.orange { color: var(--sun); }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+/* Hero */
+.hero { position: relative; overflow: hidden; }
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('img/scene-sunrise.jpg') center 62% / cover no-repeat;
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(21,13,9,0.94) 0%, rgba(21,13,9,0.82) 38%, rgba(21,13,9,0.25) 70%, rgba(21,13,9,0.1) 100%), linear-gradient(180deg, rgba(21,13,9,0) 60%, var(--ground) 100%);
+}
+.hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: center;
+  padding-top: 48px;
+  padding-bottom: 96px;
+}
+.top { position: relative; display: flex; justify-content: space-between; align-items: center; padding-top: 28px; }
+.top img { width: 120px; }
+.top a { color: var(--text); font-size: 15px; font-weight: 500; text-decoration: none; }
+.hero h1 { font-size: clamp(54px, 6.4vw, 86px); color: var(--text); }
+.hero .lede {
+  margin-top: 24px;
+  max-width: 480px;
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--text);
+  opacity: 0.86;
+}
+.cta { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; }
+.cta img { height: 54px; width: auto; }
+.cta small { font-size: 15px; color: var(--muted); font-weight: 500; }
+.phone {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 9px;
+  border-radius: 52px;
+  background: #050505;
+  box-shadow: 0 0 0 2px #4A423B, 0 0 0 4px #1C1814, 0 30px 70px rgba(0,0,0,0.55);
+}
+.phone img { width: 100%; height: auto; border-radius: 44px; }
+.phone::after {
+  content: ''; position: absolute; top: 19px; left: 50%; transform: translateX(-50%);
+  width: 30%; height: 26px; border-radius: 14px; background: #000;
+}
 
-  body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: 'DM Sans', -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+/* Sections */
+section { padding: 96px 0; }
+.intro { text-align: center; max-width: 760px; margin: 0 auto; }
+.intro h2 { font-size: clamp(40px, 6vw, 72px); margin-top: 14px; }
+.intro p { margin-top: 20px; color: var(--muted); font-size: 20px; }
+.someday {
+  margin-top: 36px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px;
+  font-size: 24px; color: #6E5C4E;
+}
+.someday span:nth-child(odd) { color: var(--muted); }
 
-  /* Noise texture overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1000;
-  }
+.steps { display: grid; gap: 96px; margin-top: 88px; }
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.step:nth-child(even) .step-copy { order: 2; }
+.step-copy .num { font-family: Anton, Impact, sans-serif; font-size: 22px; color: var(--sun); }
+.step-copy h3 { font-size: clamp(36px, 4.6vw, 56px); margin-top: 8px; }
+.step-copy p { margin-top: 18px; color: var(--muted); font-size: 19px; max-width: 440px; }
+.step-copy .quote { margin-top: 18px; font-size: 22px; color: var(--sun-glow); }
 
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+.push-list { margin-top: 22px; display: grid; gap: 0; max-width: 420px; }
+.push-list li {
+  list-style: none;
+  padding: 12px 0;
+  border-top: 1px solid var(--hairline);
+  font-size: 18px;
+  display: flex; justify-content: space-between;
+}
+.push-list li:last-child { border-bottom: 1px solid var(--hairline); }
+.push-list li::after { content: '›'; color: var(--muted); }
+.push-list li:first-child { font-family: Fraunces, Georgia, serif; font-style: italic; }
 
-  /* ============ HERO ============ */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 60px 24px;
-    text-align: center;
-    position: relative;
-  }
+/* Promise */
+.promise { background: var(--surface); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.promise-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 48px; }
+.promise h2 { font-size: clamp(36px, 5vw, 60px); }
+.promise h4 { font-size: 20px; font-weight: 600; }
+.promise p { margin-top: 8px; color: var(--muted); font-size: 17px; }
 
-  .hero::after {
-    content: '';
-    position: absolute;
-    top: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-    opacity: 0.3;
-    pointer-events: none;
-    filter: blur(80px);
-  }
+/* Final */
+.final { position: relative; overflow: hidden; text-align: center; padding: 120px 0 140px; }
+.final-bg { position: absolute; inset: 0; background: url('img/scene-night.jpg') center 70% / cover no-repeat; opacity: 0.55; }
+.final-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--ground) 0%, rgba(21,13,9,0.2) 60%, rgba(21,13,9,0.6) 100%); }
+.final .wrap { position: relative; }
+.final h2 { font-size: clamp(46px, 7vw, 92px); }
+.final p { margin-top: 18px; color: var(--muted); font-size: 19px; }
+.final .cta { justify-content: center; }
+.final .cta small { color: var(--muted); }
 
-  .wordmark {
-    font-size: 72px;
-    font-weight: 900;
-    color: var(--accent);
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
-    margin-bottom: 40px;
-    position: relative;
-    z-index: 1;
-    animation: fadeUp 0.8s ease both;
-  }
+footer { border-top: 1px solid var(--hairline); padding: 32px 0 48px; font-size: 15px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+footer nav { display: flex; gap: 24px; }
+footer a { color: var(--muted); }
 
-  .hero h1 {
-    font-size: 36px;
-    font-weight: 900;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    max-width: 520px;
-    margin-bottom: 16px;
-    position: relative;
-    z-index: 1;
-    animation: fadeUp 0.8s ease 0.15s both;
-  }
-
-  .hero .subtitle {
-    font-size: 18px;
-    color: var(--gray-light);
-    line-height: 1.6;
-    max-width: 420px;
-    margin-bottom: 40px;
-    position: relative;
-    z-index: 1;
-    animation: fadeUp 0.8s ease 0.3s both;
-  }
-
-  .app-store-badge {
-    position: relative;
-    z-index: 1;
-    animation: fadeUp 0.8s ease 0.45s both;
-  }
-
-  .app-store-badge img {
-    height: 54px;
-    transition: transform 0.2s ease;
-  }
-
-  .app-store-badge:hover img {
-    transform: scale(1.05);
-  }
-
-  /* ============ HOW IT WORKS ============ */
-  .how-section {
-    padding: 100px 24px;
-    text-align: center;
-    position: relative;
-  }
-
-  .how-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--border), transparent);
-  }
-
-  .section-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
-
-  .how-section h2 {
-    font-size: 32px;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    line-height: 1.2;
-    margin-bottom: 60px;
-  }
-
-  .steps {
-    display: flex;
-    gap: 24px;
-    max-width: 900px;
-    margin: 0 auto;
-    justify-content: center;
-  }
-
-  .step {
-    flex: 1;
-    max-width: 280px;
-    text-align: center;
-    padding: 32px 24px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    transition: transform 0.3s ease, border-color 0.3s ease;
-  }
-
-  .step:hover {
-    transform: translateY(-4px);
-    border-color: rgba(255, 107, 53, 0.2);
-  }
-
-  .step-number {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 16px;
-    letter-spacing: 0.05em;
-  }
-
-  .step h3 {
-    font-size: 18px;
-    font-weight: 800;
-    margin-bottom: 10px;
-    line-height: 1.3;
-  }
-
-  .step p {
-    font-size: 14px;
-    color: var(--gray-light);
-    line-height: 1.6;
-  }
-
-  /* ============ THE PROBLEM ============ */
-  .problem-section {
-    padding: 100px 24px;
-    text-align: center;
-    position: relative;
-  }
-
-  .problem-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--border), transparent);
-  }
-
-  .problem-lines {
-    max-width: 500px;
-    margin: 0 auto 40px;
-  }
-
-  .problem-lines p {
-    font-size: 22px;
-    font-weight: 800;
-    line-height: 1.5;
-    margin-bottom: 4px;
-  }
-
-  .problem-lines p:nth-child(1) { color: var(--white); }
-  .problem-lines p:nth-child(2) { color: var(--gray-light); }
-  .problem-lines p:nth-child(3) { color: var(--gray); }
-
-  .problem-hook {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1.45;
-    max-width: 460px;
-    margin: 0 auto;
-  }
-
-  /* ============ CHECK-INS PREVIEW ============ */
-  .preview-section {
-    padding: 100px 24px;
-    text-align: center;
-    position: relative;
-  }
-
-  .preview-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--border), transparent);
-  }
-
-  .preview-section h2 {
-    font-size: 32px;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    line-height: 1.2;
-    margin-bottom: 12px;
-  }
-
-  .preview-section .subtitle {
-    font-size: 16px;
-    color: var(--gray-light);
-    margin-bottom: 48px;
-    line-height: 1.5;
-  }
-
-  .notifications {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 420px;
-    margin: 0 auto;
-  }
-
-  .notification {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 14px 18px;
-    text-align: left;
-    backdrop-filter: blur(10px);
-    transition: transform 0.2s ease;
-  }
-
-  .notification:hover {
-    transform: translateX(4px);
-  }
-
-  .notification-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-
-  .notification-icon {
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    background: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 900;
-    color: white;
-  }
-
-  .notification-app {
-    font-size: 13px;
-    font-weight: 700;
-    flex: 1;
-  }
-
-  .notification-time {
-    font-size: 12px;
-    color: var(--gray);
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 500;
-  }
-
-  .notification-body {
-    font-size: 15px;
-    color: var(--dim);
-    line-height: 1.5;
-  }
-
-  /* ============ CTA ============ */
-  .cta-section {
-    padding: 100px 24px 80px;
-    text-align: center;
-    position: relative;
-  }
-
-  .cta-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--border), transparent);
-  }
-
-  .cta-section h2 {
-    font-size: 36px;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    margin-bottom: 16px;
-  }
-
-  .cta-section h2 span {
-    color: var(--accent);
-  }
-
-  .cta-section .subtitle {
-    font-size: 16px;
-    color: var(--gray-light);
-    margin-bottom: 36px;
-  }
-
-  /* ============ FOOTER ============ */
-  footer {
-    padding: 40px 24px;
-    text-align: center;
-    border-top: 1px solid var(--border);
-  }
-
-  footer p {
-    font-size: 13px;
-    color: var(--gray);
-    line-height: 2;
-  }
-
-  footer a {
-    color: var(--gray-light);
-    margin: 0 12px;
-  }
-
-  footer a:hover {
-    color: var(--accent);
-  }
-
-  /* ============ ANIMATIONS ============ */
-  @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 768px) {
-    .wordmark { font-size: 52px; }
-    .hero h1 { font-size: 28px; }
-    .hero .subtitle { font-size: 16px; }
-    .steps { flex-direction: column; align-items: center; }
-    .step { max-width: 100%; }
-    .how-section h2,
-    .preview-section h2,
-    .cta-section h2 { font-size: 26px; }
-    .problem-lines p { font-size: 19px; }
-    .problem-hook { font-size: 17px; }
-  }
+@media (max-width: 820px) {
+  .hero-bg::after { background: linear-gradient(180deg, rgba(21,13,9,0.88) 0%, rgba(21,13,9,0.7) 55%, var(--ground) 100%); }
+  .hero-inner, .step { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .step:nth-child(even) .step-copy { order: 0; }
+  .hero-inner { padding-bottom: 72px; }
+  .phone { max-width: 280px; }
+  .promise-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  section { padding: 72px 0; }
+}
 </style>
 </head>
 <body>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="wordmark">NO<br>COAST</div>
-  <h1>You know what you want. We won't let you forget.</h1>
-  <p class="subtitle">It starts with a conversation that draws out what you really want. Then 3 check-ins a day keep you honest about it — no feed, no streaks to chase.</p>
-  <a href="https://apps.apple.com/us/app/nocoast/id6760461865" class="app-store-badge">
-    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
-  </a>
-</section>
-
-<!-- THE PROBLEM -->
-<section class="problem-section">
-  <p class="section-label">Sound familiar?</p>
-  <div class="problem-lines">
-    <p>Books sit on a shelf.</p>
-    <p>Journals collect dust.</p>
-    <p>Habit trackers become checkboxes.</p>
-  </div>
-  <p class="problem-hook">You don't need another app to open.<br>You need something that won't let you forget.</p>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="how-section">
-  <p class="section-label">How it works</p>
-  <h2>Simple enough to actually use.</h2>
-  <div class="steps">
-    <div class="step">
-      <p class="step-number">01</p>
-      <h3>Start with a conversation</h3>
-      <p>A short AI interview asks a few honest questions and draws out what you're really after — not a vague resolution, one clear goal.</p>
-    </div>
-    <div class="step">
-      <p class="step-number">02</p>
-      <h3>Get 3 check-ins a day</h3>
-      <p>Morning, midday, evening — each one built around your goal, interrupting your autopilot to pull you back to it.</p>
-    </div>
-    <div class="step">
-      <p class="step-number">03</p>
-      <h3>Respond honestly</h3>
-      <p>Showed up or drifted? One tap. We track your responses so you can see if you're actually changing.</p>
-    </div>
-  </div>
-</section>
-
-<!-- CHECK-IN PREVIEW -->
-<section class="preview-section">
-  <p class="section-label">What it feels like</p>
-  <h2>Your phone buzzes. You check in.</h2>
-  <p class="subtitle">Check-ins written around the goal you talked through. Here's a day with NoCoast.</p>
-  <div class="notifications">
-    <div class="notification">
-      <div class="notification-header">
-        <div class="notification-icon">NC</div>
-        <span class="notification-app">No Coast</span>
-        <span class="notification-time">8:00 AM</span>
-      </div>
-      <p class="notification-body">You said you're going after financial freedom. Act like it today.</p>
-    </div>
-    <div class="notification">
-      <div class="notification-header">
-        <div class="notification-icon">NC</div>
-        <span class="notification-app">No Coast</span>
-        <span class="notification-time">1:00 PM</span>
-      </div>
-      <p class="notification-body">Is what you're doing right now moving you forward, or just keeping you busy?</p>
-    </div>
-    <div class="notification">
-      <div class="notification-header">
-        <div class="notification-icon">NC</div>
-        <span class="notification-app">No Coast</span>
-        <span class="notification-time">9:00 PM</span>
-      </div>
-      <p class="notification-body">Before tomorrow resets everything — did today count?</p>
-    </div>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section class="cta-section">
-  <h2>You know what you want.<br><span>Start holding yourself to it.</span></h2>
-  <p class="subtitle">Free to start. Pro unlocks custom check-ins and full tracking.</p>
-  <a href="https://apps.apple.com/us/app/nocoast/id6760461865" class="app-store-badge">
-    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
-  </a>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap top">
+    <img src="img/wordmark.png" alt="NoCoast">
     <a href="support.html">Support</a>
-  </p>
-  <p style="margin-top: 12px;">© 2026 Seven Notes Private Limited. All rights reserved.</p>
+  </div>
+  <div class="wrap hero-inner">
+    <div>
+      <h1 class="display">Say what you want.<br><span class="orange">Then go get it.</span></h1>
+      <p class="lede">An accountability coach for one goal, one week at a time. You pick the move. Your coach asks if you did it, and won't let you drift.</p>
+      <div class="cta">
+        <a href="https://apps.apple.com/us/app/nocoast/id6760461865"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a>
+        <small>Free for 7 days. iPhone.</small>
+      </div>
+    </div>
+    <div class="phone"><img src="img/goal.jpg" alt="NoCoast goal card: run a 10K this spring, by Sunday, April 25, with this week's move" width="585" height="1266"></div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Sound familiar?</p>
+      <h2 class="display">There's something you keep meaning to do.</h2>
+      <p>You know exactly what it is. It keeps losing to busy days. NoCoast is built for the gap between knowing and doing.</p>
+      <div class="someday his" aria-hidden="true"><span>someday</span><span>after this quarter</span><span>Monday</span><span>when things calm down</span><span>maybe in January</span><span>not yet</span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-copy">
+          <p class="num">01</p>
+          <h3 class="display">Say it out loud.</h3>
+          <p>A short talk with your coach. What you want, by when, why it matters, and what usually gets in the way. It becomes your goal card, in your own words.</p>
+        </div>
+        <div class="phone"><img src="img/talk.jpg" alt="The coach asking what one thing you'll do before your next talk" width="585" height="1266" loading="lazy"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-copy">
+          <p class="num">02</p>
+          <h3 class="display">One move a week.<br><span class="orange">Your why, right there.</span></h3>
+          <p>You pick one small move. On the day it's due, it's waiting for you, with the reason you gave, in your words.</p>
+          <p class="quote his">"I kept a promise to myself."</p>
+        </div>
+        <div class="phone"><img src="img/home.jpg" alt="Home on the day the move is due: Today, the move, and the why in your own words" width="585" height="1266" loading="lazy"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-copy">
+          <p class="num">03</p>
+          <h3 class="display">Stuck? <span class="orange">Need a push?</span></h3>
+          <p>Say what's in the way and get one small step you can take right now.</p>
+          <ul class="push-list">
+            <li>"Work runs late and I just want the couch"</li>
+            <li>I can't get started</li>
+            <li>I'm nervous about it</li>
+            <li>I'm distracted</li>
+            <li>I've lost the why</li>
+          </ul>
+        </div>
+        <div class="phone"><img src="img/push.jpg" alt="Need a push: what's in the way right now, with your own words first" width="585" height="1266" loading="lazy"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-copy">
+          <p class="num">04</p>
+          <h3 class="display">A talk every week.</h3>
+          <p>Look back at how it went and set the next move. Missed it? No streaks, no shame. The coach asks what got in the way, and you fix the plan together. Three months at a time, toward the date you named.</p>
+        </div>
+        <div class="phone"><img src="img/word.jpg" alt="Your word: run a 10K this spring by Sunday, April 25, with the weeks ahead" width="585" height="1266" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="promise">
+  <div class="wrap">
+    <h2 class="display">Your words stay yours.</h2>
+    <div class="promise-grid">
+      <div><h4>No sign-in</h4><p>No name, email or password. You just start.</p></div>
+      <div><h4>Private by default</h4><p>What you tell your coach is encrypted on our servers. Lock the app with Face ID if you like.</p></div>
+      <div><h4>Yours to take or delete</h4><p>Export everything, or delete it all, any time from Settings. <a href="privacy.html">Privacy policy</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="final-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="display">Not someday.<br><span class="orange">This week.</span></h2>
+    <p>Free for 7 days, then a subscription. Cancel any time in iOS Settings.</p>
+    <div class="cta">
+      <a href="https://apps.apple.com/us/app/nocoast/id6760461865"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Seven Notes Private Limited</span>
+    <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav>
+  </div>
 </footer>
 
 </body>
